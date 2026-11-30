@@ -1,28 +1,40 @@
-// Minta input data dari user
-let usia = prompt("Masukkan usia kamu:");
-let tinggiBadan = prompt("Masukkan tinggi badan kamu (cm):");
-const hargaTiket = 15000;
+const HARGA_TIKET = 50000;
+const USIA_MINIMAL = 12;
 
-// Cek syarat pakai if-else
-if (usia >= 10 || tinggiBadan >= 130) {
-    let uangBayar = prompt("Tiket tersedia! Harga Rp15.000. Masukkan uang bayar kamu:");
-    let kembalian = uangBayar - hargaTiket;
+const formTiket = document.getElementById("formTiket");
+const usiaInput = document.getElementById("usiaInput");
+const bayarInput = document.getElementById("bayarInput");
+const hasilTiket = document.getElementById("hasilTiket");
 
-    if (uangBayar >= hargaTiket) {
-        // Cari elemen div lalu masukkan teks berhasil
-        let wadah = document.getElementById("info-tiket");
-        if (wadah) {
-            wadah.innerHTML = "✅ Transaksi Berhasil! Uang kembalian Anda: Rp " + kembalian;
-        }
+formTiket.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const usia = Number(usiaInput.value);
+    const uangBayar = Number(bayarInput.value);
+
+    hasilTiket.hidden = false;
+
+    if (usiaInput.value === "" || Number.isNaN(usia) || usia < 0) {
+        hasilTiket.textContent = "Status: Input usia tidak valid.\nMasukkan angka usia yang benar.";
+    } else if (usia < USIA_MINIMAL) {
+        hasilTiket.textContent =
+            "Status: Tiket ditolak.\n" +
+            "Usia " + usia + " tahun belum memenuhi syarat minimal (" + USIA_MINIMAL + " tahun).";
+    } else if (bayarInput.value === "" || Number.isNaN(uangBayar) || uangBayar < 0) {
+        hasilTiket.textContent = "Status: Input pembayaran tidak valid.\nMasukkan nominal uang yang benar.";
+    } else if (uangBayar < HARGA_TIKET) {
+        const kurang = HARGA_TIKET - uangBayar;
+        hasilTiket.textContent =
+            "Status: Pembayaran kurang.\n" +
+            "Harga tiket: Rp" + HARGA_TIKET + "\n" +
+            "Uang bayar: Rp" + uangBayar + "\n" +
+            "Kekurangan: Rp" + kurang;
     } else {
-        let wadah = document.getElementById("info-tiket");
-        if (wadah) {
-            wadah.innerHTML = "❌ Maaf, uang kamu kurang!";
-        }
+        const kembalian = uangBayar - HARGA_TIKET;
+        hasilTiket.textContent =
+            "Status: Tiket berhasil diproses! Silakan masuk wahana.\n" +
+            "Harga tiket: Rp" + HARGA_TIKET + "\n" +
+            "Uang bayar: Rp" + uangBayar + "\n" +
+            "Kembalian: Rp" + kembalian;
     }
-} else {
-    let wadah = document.getElementById("info-tiket");
-    if (wadah) {
-        wadah.innerHTML = "⛔ Maaf, usia atau tinggi badan belum memenuhi syarat.";
-    }
-}
+});

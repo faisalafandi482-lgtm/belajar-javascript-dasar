@@ -1,40 +1,36 @@
-const HARGA_TIKET = 50000;
-const USIA_MINIMAL = 12;
+const formUltah = document.getElementById("formUltah");
+const tanggalUltah = document.getElementById("tanggalUltah");
+const hasilUcapan = document.getElementById("hasilUcapan");
 
-const formTiket = document.getElementById("formTiket");
-const usiaInput = document.getElementById("usiaInput");
-const bayarInput = document.getElementById("bayarInput");
-const hasilTiket = document.getElementById("hasilTiket");
-
-formTiket.addEventListener("submit", function (event) {
+formUltah.addEventListener("submit", function (event) {
     event.preventDefault();
 
-    const usia = Number(usiaInput.value);
-    const uangBayar = Number(bayarInput.value);
+    const nilaiInput = tanggalUltah.value;
+    hasilUcapan.hidden = false;
 
-    hasilTiket.hidden = false;
+    if (!nilaiInput) {
+        hasilUcapan.textContent = "Silakan pilih tanggal terlebih dahulu ya.";
+        return;
+    }
 
-    if (usiaInput.value === "" || Number.isNaN(usia) || usia < 0) {
-        hasilTiket.textContent = "Status: Input usia tidak valid.\nMasukkan angka usia yang benar.";
-    } else if (usia < USIA_MINIMAL) {
-        hasilTiket.textContent =
-            "Status: Tiket ditolak.\n" +
-            "Usia " + usia + " tahun belum memenuhi syarat minimal (" + USIA_MINIMAL + " tahun).";
-    } else if (bayarInput.value === "" || Number.isNaN(uangBayar) || uangBayar < 0) {
-        hasilTiket.textContent = "Status: Input pembayaran tidak valid.\nMasukkan nominal uang yang benar.";
-    } else if (uangBayar < HARGA_TIKET) {
-        const kurang = HARGA_TIKET - uangBayar;
-        hasilTiket.textContent =
-            "Status: Pembayaran kurang.\n" +
-            "Harga tiket: Rp" + HARGA_TIKET + "\n" +
-            "Uang bayar: Rp" + uangBayar + "\n" +
-            "Kekurangan: Rp" + kurang;
+    // Format input type="date" adalah "YYYY-MM-DD"
+    const [tahunInput, bulanInput, hariInput] = nilaiInput.split("-").map(Number);
+
+    const sekarang = new Date();
+    const tahunSekarang = sekarang.getFullYear();
+    const bulanSekarang = sekarang.getMonth() + 1; // getMonth() mulai dari 0
+    const hariSekarang = sekarang.getDate();
+
+    const samaTanggalDanBulan = (hariInput === hariSekarang) && (bulanInput === bulanSekarang);
+    const samaTahun = (tahunInput === tahunSekarang);
+
+    if (samaTanggalDanBulan && samaTahun) {
+        hasilUcapan.textContent =
+            "🎉 SELAMAT ULANG TAHUN! 🎉\n" +
+            "Hari ini tepat momen spesialmu! Semoga tahun ini penuh kebahagiaan, kesehatan, dan langkah yang makin mantap!";
     } else {
-        const kembalian = uangBayar - HARGA_TIKET;
-        hasilTiket.textContent =
-            "Status: Tiket berhasil diproses! Silakan masuk wahana.\n" +
-            "Harga tiket: Rp" + HARGA_TIKET + "\n" +
-            "Uang bayar: Rp" + uangBayar + "\n" +
-            "Kembalian: Rp" + kembalian;
+        hasilUcapan.textContent =
+            "Tetap semangat ya! ✨\n" +
+            "Meskipun bukan hari ulang tahunmu hari ini, setiap hari tetap layak dirayakan dengan progres kecil yang baik.";
     }
 });

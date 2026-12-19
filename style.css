@@ -1,0 +1,19 @@
+body {
+max-width:720px;
+margin: 12px auto;
+font-family: arial, sans-serif;
+}
+header, section, article, footer {
+    border: 1px solid #ff0000;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+nav a {
+    margin-right: 10px;
+}
+section {
+    min-height: 450px;
+}
+html {
+    scroll-behavior: smooth;
+}

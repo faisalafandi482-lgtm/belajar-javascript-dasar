@@ -1,7 +1,7 @@
 body {
 max-width:720px;
 margin: 12px auto;
-font-family: arial, sans-serif;
+font-family: 'Times New Roman', Times, serif, sans-serif;
 }
 header, section, article, footer {
     border: 1px solid #ff0000;
